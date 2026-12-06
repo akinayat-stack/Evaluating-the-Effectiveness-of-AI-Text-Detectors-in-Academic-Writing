@@ -67,6 +67,26 @@ class LexicalFormality:
         return [self._one(t) for t in texts]
 
 
+class TfidfLogReg:
+    """Classifier-based detector: TF-IDF (word 1-2-grams) + logistic regression, fitted ONLY on the
+    `train` split (titles disjoint from val/test). Fitted via .fit(texts, labels); score = P(AI)."""
+    name = "tfidf_logreg"
+    needs_fit = True
+
+    def __init__(self, seed=42):
+        from sklearn.feature_extraction.text import TfidfVectorizer
+        from sklearn.linear_model import LogisticRegression
+        self.vec = TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True)
+        self.clf = LogisticRegression(C=4.0, max_iter=2000, random_state=seed)
+
+    def fit(self, texts, labels):
+        self.clf.fit(self.vec.fit_transform(texts), labels)
+        return self
+
+    def score(self, texts):
+        return [float(v) for v in self.clf.predict_proba(self.vec.transform(texts))[:, 1]]
+
+
 class RobertaOpenAIDetector:
     """Optional neural classifier (needs requirements-hf.txt and internet on first run)."""
     name = "roberta_openai"
@@ -99,6 +119,7 @@ def build(names, seed=42):
         "random_baseline": lambda: RandomBaseline(seed),
         "stylometric_heuristic": StylometricHeuristic,
         "lexical_formality": LexicalFormality,
+        "tfidf_logreg": lambda: TfidfLogReg(seed),
         "roberta_openai": RobertaOpenAIDetector,
     }
     dets = {}

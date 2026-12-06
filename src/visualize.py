@@ -14,7 +14,7 @@ def plot_f1_distribution(df):
     df = df.reset_index(drop=True)
     plt.figure(figsize=(8, 5))
     ax = sns.barplot(data=df, x="detector", y="f1", palette="colorblind", capsize=.1, errorbar=None)
-    for bar, hatch in zip(ax.patches, ["", "//", "xx"]):
+    for bar, hatch in zip(ax.patches, ["", "//", "xx", "..", "\\\\"]):
         bar.set_hatch(hatch)
     
     for i, row in df.iterrows():

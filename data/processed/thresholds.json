@@ -1,12 +1,13 @@
 {
   "thresholds": {
-    "ensemble_mean": 0.37067628986095946,
-    "lexical_formality": 0.5128030878258669,
-    "random_baseline": 0.9135112931115806,
-    "stylometric_heuristic": 0.2724733539639298
+    "ensemble_mean": 0.4147633067784524,
+    "lexical_formality": 0.8311386688197003,
+    "random_baseline": 0.9494521008151107,
+    "stylometric_heuristic": 0.2974080188629184,
+    "tfidf_logreg": 0.2954320909852577
   },
-  "warmup_runs_discarded": 60,
-  "eval_runs_used": 600,
-  "best_single_detector_on_val": "stylometric_heuristic",
+  "warmup_runs_discarded": 75,
+  "eval_runs_used": 750,
+  "best_single_detector_on_val": "tfidf_logreg",
   "seed": 42
 }

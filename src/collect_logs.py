@@ -23,7 +23,7 @@ import psutil
 from detectors import build
 
 SEED = 42
-DETECTORS = ["random_baseline", "stylometric_heuristic", "lexical_formality", "ensemble_mean"]
+DETECTORS = ["random_baseline", "stylometric_heuristic", "lexical_formality", "tfidf_logreg", "ensemble_mean"]
 BATCH_SIZES = [1, 4, 16, 64, 256]
 WARMUP_REPS = 3
 EVAL_REPS = 30
@@ -31,6 +31,8 @@ EVAL_REPS = 30
 
 def collect(corpus_path, out_dir, seed=SEED):
     df = pd.read_csv(corpus_path)
+    train = df[df["split"] == "train"] if "split" in df else df.iloc[0:0]
+    df = df[df["split"] != "train"].reset_index(drop=True)     # train docs are used only to fit classifiers
     texts = df["text"].astype(str).tolist()
     rng = np.random.default_rng(seed)
     proc = psutil.Process(os.getpid())
@@ -43,7 +45,11 @@ def collect(corpus_path, out_dir, seed=SEED):
     with open(os.path.join(out_dir, "test_run.jsonl"), "w", encoding="utf-8") as f_run, \
          open(os.path.join(out_dir, "doc_scores.jsonl"), "w", encoding="utf-8") as f_doc:
         f_run.write(json.dumps(meta) + "\n")
-        for name, det in build(DETECTORS, seed=seed).items():
+        dets = build(DETECTORS, seed=seed)
+        for det in dets.values():
+            if getattr(det, "needs_fit", False):
+                det.fit(train["text"].astype(str).tolist(), train["label"].astype(int).tolist())
+        for name, det in dets.items():
             # ---- per-document scores (untimed pass over the whole corpus)
             err = 0
             try:

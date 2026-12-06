@@ -229,15 +229,17 @@ def cochran_armitage(k, n, w):
 
 
 def segment_length_h3(scored, det):
-    """H3: FNR(short <= 50 tokens) > FNR(long >= 200 tokens), one-sided Fisher exact + trend test."""
+    """H3: FNR(two shortest segment lengths) > FNR(two longest), one-sided Fisher exact + trend test."""
     g = scored[(scored["split"] == "test") & (scored["detector"] == det) & (scored["series"] == "segment")]
-    short, long_ = g[g["segment_target"] <= 50], g[g["segment_target"] >= 200]
+    lens = sorted(g["segment_target"].unique())          # short = two shortest cells, long = two longest
+    s_max, l_min = lens[1], lens[-2]                       # synthetic: <=50 / >=200 tokens; real: <=40 / >=80 words
+    short, long_ = g[g["segment_target"] <= s_max], g[g["segment_target"] >= l_min]
     fn_s, fn_l = int((short["pred"] == 0).sum()), int((long_["pred"] == 0).sum())
     table = [[fn_s, len(short) - fn_s], [fn_l, len(long_) - fn_l]]
     _, p = sps.fisher_exact(table, alternative="greater")
     cells = g.groupby("segment_target")["pred"].agg(n="size", hit="sum")
     z = cochran_armitage((cells["n"] - cells["hit"]).to_numpy(), cells["n"].to_numpy(), np.log(cells.index.to_numpy()))
-    return {"test": "H3 FNR short(<=50) vs long(>=200)", "detector": det,
+    return {"test": f"H3 FNR short(<={s_max}) vs long(>={l_min})", "detector": det,
             "estimate": fn_s / len(short) - fn_l / len(long_), "ci95_lo": np.nan, "ci95_hi": np.nan,
             "p_one_sided": float(p), "n": len(g), "trend_z_fnr_vs_log_length": z}
 

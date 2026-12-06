@@ -1,10 +1,12 @@
-test,detector,estimate,ci95_lo,ci95_hi,p_one_sided,n,note,trend_z_fnr_vs_log_length,p_holm,reject_H0_at_0.05
-H2a logistic slope (AI proportion),ensemble_mean,,,,,84,not estimable: all AI-containing documents detected (ceiling/floor),,1.0,0.0
-H2b F1(ensemble_mean) - F1(stylometric_heuristic),ensemble_mean,-0.006990990990990986,-0.040704863493114425,0.02658966392064247,0.6685,329,,,1.0,0.0
-H3 FNR short(<=50) vs long(>=200),ensemble_mean,0.38095238095238093,,,2.6069525181403298e-06,105,,-4.870653142247508,7.82085755442099e-06,1.0
-H2a logistic slope (AI proportion),stylometric_heuristic,,,,,84,not estimable: all AI-containing documents detected (ceiling/floor),,,
-H2a logistic slope (AI proportion),lexical_formality,13.02477556547387,7.451706861242124,47.465307822727546,0.0,84,,,,
-H2a logistic slope (AI proportion),random_baseline,2.717475809187447,-0.7143341036191947,22.366348049851812,0.058,84,,,,
-H3 FNR short(<=50) vs long(>=200),stylometric_heuristic,0.3571428571428571,,,2.8369777403291825e-05,105,,-4.394353744020407,,
-H3 FNR short(<=50) vs long(>=200),lexical_formality,0.5,,,2.2984314464729707e-06,105,,-4.930066485916342,,
-H3 FNR short(<=50) vs long(>=200),random_baseline,0.0,,,0.6436894490120051,105,,-5.774629614384144e-15,,
+test,detector,estimate,ci95_lo,ci95_hi,p_one_sided,n,trend_z_fnr_vs_log_length,p_holm,reject_H0_at_0.05
+H2a logistic slope (AI proportion),ensemble_mean,6.088031662731353,4.867970039619911,7.735858977462249,0.0,315,,0.0,True
+H2b F1(ensemble_mean) - F1(tfidf_logreg),ensemble_mean,-0.2017226171015356,-0.23127403587964734,-0.1737459230682267,1.0,1295,,1.0,False
+H3 FNR short(<=40) vs long(>=80),ensemble_mean,0.5857142857142857,,,7.576562403558125e-24,350,-9.881212176529335,1.515312480711625e-23,True
+H2a logistic slope (AI proportion),stylometric_heuristic,1.6894565909365191,0.21494899804368078,3.5132488528212797,0.008,315,,,
+H2a logistic slope (AI proportion),lexical_formality,1.3010349560510786,-0.15569970350165457,3.134452744217188,0.038,315,,,
+H2a logistic slope (AI proportion),tfidf_logreg,9.160398416154662,6.477400352228682,13.53855385248982,0.0,315,,,
+H2a logistic slope (AI proportion),random_baseline,0.6059140587163646,-1.592645178912212,2.7985086407043704,0.264,315,,,
+H3 FNR short(<=40) vs long(>=80),stylometric_heuristic,0.02857142857142847,,,0.2687445844951768,350,-0.6162379664363721,,
+H3 FNR short(<=40) vs long(>=80),lexical_formality,0.0357142857142857,,,0.17109805720764346,350,-1.3502845285900231,,
+H3 FNR short(<=40) vs long(>=80),tfidf_logreg,0.39285714285714285,,,3.489846940262915e-18,350,-9.355832690691424,,
+H3 FNR short(<=40) vs long(>=80),random_baseline,0.0071428571428571175,,,0.49999999999999994,350,0.46016728737886775,,
